@@ -1,0 +1,652 @@
+{
+  "schema": "qa-r2-independent-verifier-report-v1",
+  "generated_utc": "2026-12-17T12:17:00.273Z",
+  "role": "verifier — independent read-only QA; author of this report is not Builder or Art Director",
+  "candidate": {
+    "review_copy": "deliverables/01_project/rooftop_relay_r2_rc1.blend",
+    "project_copy": "deliverables/01_project/rooftop_relay_r2.blend",
+    "bytes_each": 40687525,
+    "sha256_each": "9db8cafc3a1f10838197a322038ee0ae8ff39329eb4b36208646c30aa9d4ded9",
+    "identity": "Both files independently SHA-256 verified identical. R2 RC1 is treated as the concrete candidate under Lead’s candidate freeze for technical QA; this report does not declare final release or client acceptance."
+  },
+  "verdict": "FAIL__R2_RC1_GATE1_TECHNICAL_QA_HARD_THRESHOLD_VIOLATIONS_FOUND",
+  "passed": false,
+  "gate1_technical_pass": false,
+  "rights_status": "OPEN_NOT_ASSESSED_HERE",
+  "acceptance_or_final_render_evidence": false,
+  "scope": "Independent actual-geometry findings at tested frames of the hash-bound R2/RC1 candidate. Violations at a frame are conclusive for that candidate. Unrun frames/checks are not certified; this is not a full-720 clearance and not Art/rights/client approval.",
+  "rules_applied": [
+    {
+      "id": "AC-17",
+      "text": "Intentional hard-surface penetration is limited to 1.0mm; wheel/ground contact must not exceed it. Actual deformed foot-board and board/wheel-roof geometry is inspected."
+    },
+    {
+      "id": "AC-18",
+      "text": "Actual evaluated final deformed meshes; nonauthorized/non-design hard penetration >1.0mm is a FAIL; claimed intentional contact remains <=1.0mm. No builder whitelist was applied or accepted by this report."
+    },
+    {
+      "id": "AC-19/16",
+      "text": "Hand proximity alone is not a grip or IK proof; wrist centers not used as actual surfaces."
+    }
+  ],
+  "method": {
+    "geometry": "Blender 5.3.1 read-only, through shared blender_slot wrapper only; actual dependency-graph evaluated world-space polygon meshes, no AABB/OBB approximation, no renders and no writes to deliverables.",
+    "raw_overlap": "Triangulated BVH overlap counts establish actual polygon crossings only; raw count is not depth and not a verdict by itself.",
+    "screen": "First pass: unsigned nearest actual target polygon from source vertices inside expanded target bounds, plus parity of a single non-axis-aligned ray. Its candidates were treated only as screening leads after second checking revealed grazing/ambiguous false positives.",
+    "confirmation": "Second verifier probe: for nearby source vertices compute unsigned nearest target surface distance and cast twelve non-axis-aligned rays. Only vertices with odd crossing count in all twelve directions are labelled robust interior points. Reported nearest unsigned target-surface distance at such a source vertex is a constructive local lower bound on penetration, not continuous maximum depth. It is not extrapolated to other vertices or frames.",
+    "topology": "Target meshes in robust rows have every mesh edge incident to exactly two polygons and nonzero signed volume. BOARD decks oriented inward (negative signed fan volume) but parity is orientation-independent; roof solid positive and D1 positive. These checks plus unanimous parity support solid-interior bounds; edge count is not claimed to exhaust all vertex-manifold/self-intersection pathology.",
+    "limits": [
+      "Vertex sampling does not find continuous maximum penetration.",
+      "Zero robust vertices does not establish <=1.0mm or safe contact.",
+      "Single-ray candidates were overinclusive; quarantined numbers are not findings.",
+      "No continuous motion interpolation between integer frames is claimed."
+    ]
+  },
+  "findings": [
+    {
+      "id": "QA-R2-F01",
+      "severity": "BLOCKER",
+      "status": "PROVEN_AT_TESTED_FRAMES",
+      "ac_refs": [
+        "AC-17",
+        "AC-18"
+      ],
+      "title": "B right foot actual mesh penetrates own BOARD_B deck beyond 1.0mm",
+      "claims": [
+        {
+          "frame": 1,
+          "pair": "CH_B_FootR → BOARD_B_Deck",
+          "robust_interior_vertices": 3,
+          "max_robust_nearest_surface_lower_bound_mm": 2.119,
+          "vertex_index": 107,
+          "vertex_world_m": [
+            9.1589387,
+            -0.622836,
+            7.1391011
+          ],
+          "twelve_ray_hits": [
+            3,
+            3,
+            1,
+            1,
+            7,
+            1,
+            3,
+            3,
+            19,
+            1,
+            1,
+            1
+          ],
+          "other_direction_target_foot_vertices_original_candidate_mm": 6.3604,
+          "other_direction_note": "Opposite-direction foot-as-target value is not needed for the verdict. Source foot vertex inside closed rigid deck is sufficient."
+        },
+        {
+          "frame": 305,
+          "pair": "CH_B_FootR → BOARD_B_Deck",
+          "robust_interior_vertices": 1,
+          "max_robust_nearest_surface_lower_bound_mm": 1.4896,
+          "vertex_index": 78,
+          "vertex_world_m": [
+            15.4224812,
+            -0.3399544,
+            7.0339786
+          ],
+          "twelve_ray_hits": [
+            9,
+            5,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "target_topology": {
+        "polygons": 2470,
+        "edges": 4748,
+        "edges_not_incident_to_exactly_two_polygons": 0,
+        "signed_origin_fan_volume_m3": {
+          "f1": -0.017427541,
+          "f305": -0.0151286223
+        }
+      },
+      "reason": "Hard threshold is <=1.0mm even for intentional contact. Lower bounds 2.1190mm and 1.4896mm exceed it; no authorizing whitelist applied. Raw triangle crossings occur at those frames 44 and14 pairs respectively; raw count alone is not the proof."
+    },
+    {
+      "id": "QA-R2-F02",
+      "severity": "BLOCKER",
+      "status": "PROVEN_AT_TESTED_FRAMES",
+      "ac_refs": [
+        "AC-17",
+        "AC-18"
+      ],
+      "title": "Board decks and a B wheel enter closed rooftop solid beyond 1.0mm",
+      "claims": [
+        {
+          "frame": 1,
+          "pair": "BOARD_A_Deck → ENV_Rooftop_Deck",
+          "robust_interior_vertices": 2,
+          "lower_bound_mm": 2.8687,
+          "vertex_index": 1043,
+          "vertex_world_m": [
+            -0.2884062,
+            0.5358226,
+            6.9971313
+          ],
+          "twelve_ray_hits": [
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            1,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "frame": 1,
+          "pair": "BOARD_B_Deck → ENV_Rooftop_Deck",
+          "robust_interior_vertices": 1,
+          "lower_bound_mm": 2.8687,
+          "vertex_index": 1726,
+          "vertex_world_m": [
+            8.7684064,
+            -0.4858226,
+            6.9971313
+          ],
+          "twelve_ray_hits": [
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            1,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "frame": 99,
+          "pair": "BOARD_B_Deck → ENV_Rooftop_Deck",
+          "robust_interior_vertices": 1,
+          "lower_bound_mm": 2.8687,
+          "vertex_index": 2226,
+          "vertex_world_m": [
+            10.5808003,
+            -0.4933468,
+            6.9971313
+          ],
+          "twelve_ray_hits": [
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "frame": 305,
+          "pair": "BOARD_A_Deck → ENV_Rooftop_Deck",
+          "robust_interior_vertices": 1,
+          "lower_bound_mm": 2.8687,
+          "vertex_index": 1041,
+          "vertex_world_m": [
+            12.6969809,
+            0.5322933,
+            6.9971313
+          ],
+          "twelve_ray_hits": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            7,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "frame": 305,
+          "pair": "ENV_Rooftop_Deck → BOARD_A_Deck (reverse source)",
+          "robust_interior_vertices": 1,
+          "lower_bound_mm": 2.9131,
+          "vertex_index": 843,
+          "twelve_ray_hits": [
+            15,
+            11,
+            9,
+            1,
+            1,
+            1,
+            3,
+            1,
+            5,
+            1,
+            1,
+            7
+          ]
+        },
+        {
+          "frame": 305,
+          "pair": "BOARD_B_Wheel_0 → ENV_Rooftop_Deck",
+          "robust_interior_vertices": 1,
+          "lower_bound_mm": 4.6377,
+          "vertex_index": 19,
+          "vertex_world_m": [
+            15.4093615,
+            -0.316229,
+            7.0067082
+          ],
+          "twelve_ray_hits": [
+            1,
+            1,
+            1,
+            7,
+            5,
+            5,
+            1,
+            7,
+            1,
+            1,
+            5,
+            1
+          ]
+        }
+      ],
+      "target_topology": {
+        "roof_f305": {
+          "polygons": 2612,
+          "edges": 5154,
+          "edges_not_incident_to_exactly_two_polygons": 0,
+          "signed_origin_fan_volume_m3": 6183.6650729141
+        },
+        "a_deck_polygons": 1730,
+        "a_deck_edges": 3320,
+        "a_deck_non_two_edges": 0,
+        "b_deck_polygons": 2470,
+        "b_deck_edges": 4748,
+        "b_deck_non_two_edges": 0,
+        "b_wheel0_polygons": 432,
+        "b_wheel0_edges": 852,
+        "b_wheel0_non_two_edges": 0
+      },
+      "reason": "Each measured solid-interior point lies at least 2.8687mm or 4.6377mm from the target boundary, above1.0mm. These are geometry-to-geometry findings, not a ruling about visual appearance or permission. Independent single-ray candidate numbers like5.0001mm or73mm-scale roof claims are NOT retained; only unanimous rows above are used."
+    },
+    {
+      "id": "QA-R2-F03",
+      "severity": "BLOCKER",
+      "status": "PROVEN_AT_TESTED_FRAME",
+      "ac_refs": [
+        "AC-18",
+        "AC-19"
+      ],
+      "title": "Airborne board intersects duct D1; D1 actual vertex lies inside closed board deck beyond 1.0mm",
+      "claims": [
+        {
+          "frame": 99,
+          "pair": "ENV_Duct_D1 → BOARD_A_Deck",
+          "robust_interior_vertices": 2,
+          "lower_bound_mm": 3.5433,
+          "vertex_index": 3621,
+          "twelve_ray_hits": [
+            9,
+            5,
+            7,
+            1,
+            1,
+            1,
+            5,
+            5,
+            7,
+            7,
+            1,
+            13
+          ],
+          "raw_overlapping_triangle_pairs": 46
+        }
+      ],
+      "topology": {
+        "source_D1": {
+          "polygons": 8246,
+          "edges": 15504,
+          "edges_not_incident_to_exactly_two_polygons": 0,
+          "signed_origin_fan_volume_m3": 1.8233727968
+        },
+        "target_BOARD_A_Deck": {
+          "polygons": 1730,
+          "edges": 3320,
+          "edges_not_incident_to_exactly_two_polygons": 0
+        }
+      },
+      "reason": "D1 source vertex lies inside closed BOARD_A_Deck target with nearest target surface3.5433mm; all12 ray counts odd. Raw overlap alone was only a lead; the reverse interior bound establishes the hard collision. Does not by itself label art severity beyond gate Blocker."
+    }
+  ],
+  "quarantined_single_ray_screen": {
+    "warning": "NOT FINDINGS. Preserve raw first-pass JSON as executed history, but do not cite its maximum candidate depths as confirmed penetration. Twelve-direction confirmation shows nondeterministic grazing parity; many single-direction “inside” labels had even/zero counts on other rays. Even a high raw number is not a >1mm verdict.",
+    "examples": [
+      {
+        "frame": 305,
+        "pair": "CH_B_FootR → BOARD_B_Deck",
+        "original_claimed_max_mm": 73.4975,
+        "robust_vertices": 1,
+        "robust_max_mm": 1.4896
+      },
+      {
+        "pair": "BOARD_A_Deck/BOARD_B_Deck → roof at f224,f301,f608 etc",
+        "original_claimed_examples_mm": "5.0001 /4.x",
+        "robust_max_mm_at_those_tested_frames": 0,
+        "note": "Zero robust points is not clearance. Only f1/f99/f305 robust roof rows listed above."
+      },
+      {
+        "frame": 224,
+        "pair": "BOARD_A_Wheel_1 → roof",
+        "original_claimed_max_mm": 4.6439,
+        "robust_vertices": 0,
+        "note": "Former route to fail withdrawn"
+      },
+      {
+        "frame": 305,
+        "pair": "BOARD_A_Wheel_3 → roof",
+        "original_claimed_max_mm": 4.9915,
+        "robust_vertices": 0,
+        "note": "Withdrawn; independent robust B_Wheel_0 row remains"
+      },
+      {
+        "frame": 99,
+        "pair": "BOARD_A_Deck → ENV_Duct_D1",
+        "original_claimed_max_mm": 79.2356,
+        "robust_vertices": 0,
+        "note": "Direction withdrawn; opposite robust D1→A.Deck3.5433mm remains"
+      },
+      {
+        "pairs": "within-character single-ray depth candidates e.g. forearm/upper-arm, face/head",
+        "status": "NOT_CONFIRMED by twelve rays; do not use as hard-depth findings"
+      }
+    ],
+    "original_detail_evidence": "review/QA-R2-detail-key01.json",
+    "confirmation_evidence": "review/QA-R2-confirm.json"
+  },
+  "raw_intersection_observations_not_verdicts": {
+    "scope": "Actual BVH triangle-overlap counts on completed frames; neither pass nor proof of >1mm.",
+    "continuous_scan_1_180": {
+      "cross_character": "0 pairs all frames scanned",
+      "character_props": "Only CH_B_FootR↔BOARD_B_Deck raw; f1–45 andf51 within1–90 (46 frames), none f46–50/f52–90; f91–180 none. Sample f301,f305 raw14 each.",
+      "character_environment": "Only CH_A_Trousers↔ENV_DustMotes raw12 atf608 sampled; dust/mist FX, not classified as hard-surface violation.",
+      "self_distinct_parts": "Nonzero raw overlaps at character part junctions in sampled frames and many persistent within1–180 (Face/Head, Head/Mouth, arm/hand, thigh/hip etc). Actual surface crossings, but attachments/clothing/shape intersections require itemized design/whitelist rationale and robust depth; raw alone neither >1mm finding nor waiver. Not used for verdict.",
+      "props_environment": "Raw deck/wheel↔roof many frames; A.Deck↔Duct_D1 f99=46 unique raw in scanned1–180. Only robust confirmation rows above adjudicated >1mm. Zero robust elsewhere not pass."
+    },
+    "keyframe_detail_raw_character_props": {
+      "f1": "CH_B_FootR | BOARD_B_Deck:44",
+      "f224": "none",
+      "f235": "none",
+      "f236": "none",
+      "f301": "CH_B_FootR | BOARD_B_Deck:14",
+      "f305": "CH_B_FootR | BOARD_B_Deck:14",
+      "f360": "none",
+      "f486": "none",
+      "f608": "none"
+    }
+  },
+  "diagnostic_hand_proximity_not_grip_or_ik_pass": {
+    "method": "All evaluated vertices of each hand mesh unsigned-nearest to evaluated BATON_next_leg polygon BVH, mm; dominant rest vertex group of nearby hand vertices only approximates contact region. No wrist-center proxy for surface. Not every frame sampled; no slip or arm reach certified.",
+    "rows": [
+      {
+        "f": 1,
+        "A_HandR_min_mm": 0.40004,
+        "A_vertices_within2mm": 65,
+        "A_dominant_groups_within2mm": [
+          "hand.R"
+        ],
+        "B_HandL_min_mm": 8820.99533
+      },
+      {
+        "f": 224,
+        "A_HandR_min_mm": 0.40028,
+        "A_vertices_within2mm": 65,
+        "A_groups": [
+          "hand.R"
+        ],
+        "B_HandL_min_mm": 0.39965,
+        "B_vertices_within2mm": 65,
+        "B_groups": [
+          "hand.L"
+        ]
+      },
+      {
+        "f": 235,
+        "A_HandR_min_mm": 0.39991,
+        "A_vertices_within2mm": 65,
+        "A_groups": [
+          "hand.R"
+        ],
+        "B_HandL_min_mm": 0.39991,
+        "B_vertices_within2mm": 65,
+        "B_groups": [
+          "hand.L"
+        ]
+      },
+      {
+        "f": 236,
+        "A_HandR_min_mm": 70.52204,
+        "A_vertices_within2mm": 0,
+        "B_HandL_min_mm": 0.39904,
+        "B_vertices_within2mm": 65,
+        "B_groups": [
+          "hand.L"
+        ]
+      },
+      {
+        "f": 301,
+        "A_HandR_min_mm": 1907.20236,
+        "B_HandL_min_mm": 0.39876,
+        "B_vertices_within2mm": 65
+      },
+      {
+        "f": 305,
+        "A_HandR_min_mm": 2123.33274,
+        "B_HandL_min_mm": 0.39883,
+        "B_vertices_within2mm": 65
+      },
+      {
+        "f": 360,
+        "A_HandR_min_mm": 4461.15255,
+        "B_HandL_min_mm": 0.3978,
+        "B_vertices_within2mm": 65
+      },
+      {
+        "f": 486,
+        "A_HandR_min_mm": 7265.28358,
+        "B_HandL_min_mm": 0.39882,
+        "B_vertices_within2mm": 65
+      },
+      {
+        "f": 608,
+        "A_HandR_min_mm": 1466.23862,
+        "B_HandL_min_mm": 0.39689,
+        "B_vertices_within2mm": 65
+      }
+    ],
+    "caveat": "These sparse sampled unsigned distances suggest proximity for listed hands/frames only. Only one dominant rest group appears within2mm; this diagnostic cannot establish the required >=2 distinct gripping contact zones, continuous support, absence of unexplained slip, actual finger curl or IK reach. Not assigned a PASS or a separate defect grading."
+  },
+  "inspect_independent": {
+    "artifact": "review/QA-R2-inspect.json",
+    "result": "Read back basic saved structure only. Scene frames1–720 step1,24fps,METRIC scale1; markers SHOT01_START f1→CAM_S01, SHOT02_START f181→CAM_S02, SHOT03_START f361→CAM_S03, SHOT04_START f541→CAM_S04; binding runs match; four PERSP cameras lenses24/45/24/32mm; object counts51 MESH,3 EMPTY,4 CAMERA,4 LIGHT,2 ARMATURE; actions29 reported users1. Saved1920x1080 settings are not rendered evidence. Action keyframe completeness and camera-frame inclusion are not certified here."
+  },
+  "coverage": {
+    "geometry_scan_completed_frames": "continuous 1–180 inclusive (sample27 includes numbers >180 but is separate; raw stats f491/f720 etc Producer sample not independently scanned depth).",
+    "independent_raw_scan": {
+      "1–90": "90/90 COMPLETE",
+      "91–180": "90/90 COMPLETE",
+      "181–720": "NOT RUN"
+    },
+    "evaluated_depth_and_hand_detail_frames": [
+      1,
+      224,
+      235,
+      236,
+      301,
+      305,
+      360,
+      486,
+      608
+    ],
+    "twelve_direction_confirmation_frames": [
+      1,
+      99,
+      224,
+      301,
+      305,
+      608
+    ],
+    "confirmation_pairs": "Only character CH_B_FootR vs BOARD_B_Deck, and all props-vs-roof/D1 overlaps at those frames (D2/utilities absent overlap in script output scope). Not all raw pairs or frames."
+  },
+  "not_covered": [
+    "No full720 depth clearance: frames181–720 not continuously scanned for depth; continuous raw scan stops180; frames1–180 mostly only raw/selected detail.",
+    "R2/RC1 low-res media independent static hash/spec/full decode/blank/freeze/metadata checks: NOT RUN in this R2 verifier session. Earlier R0/R1b static work is not R2 evidence and is not claimed here.",
+    "Per-frame camera actual-vertex inclusion/cropping, camera-wall penetration, occlusion/black frames for R2: NOT RUN as full projection/visibility certification.",
+    "Full720 continuous hand-baton surface clearance/contact zones/slip; IK reach/arm-chain; wheel rotation speed/radius; ground-contact/first-touch/last-touch transition clearance; frame-by-frame authorized whitelist: NOT ESTABLISHED.",
+    "Character self-intersection/clothing/accessory final classification: OPEN; single-ray candidates not retained, raw alone not violation.",
+    "Art, expression, materials, exposure/exposure final-frame verdicts, audio/final render/rights/client acceptance: outside this verifier technical verdict."
+  ],
+  "unresolved_grading": [
+    {
+      "item": "Raw within-character intersections and other sampled raw overlaps",
+      "grade": "OPEN_NOT_A_FINDING",
+      "reason": "Actual raw crossings exist, but no robust >1mm proof and no itemized authorization accepted. Not labelled pass or defect by count."
+    },
+    {
+      "item": "Grip support/>=2 zones/slip/IK reach",
+      "grade": "OPEN_NOT_CERTIFIED",
+      "reason": "Sparse vertices and dominant groups only; hard threshold proof already sufficient for overall FAIL."
+    },
+    {
+      "item": "R2 preview media specs/privacy",
+      "grade": "NOT_RUN",
+      "reason": "Not part of this FAIL proof; cannot be cited as passed."
+    }
+  ],
+  "execution_log": [
+    {
+      "step": "inspect",
+      "wrapper_job": "pwsh-8d76a97e1aa94df7",
+      "exit_code": 0,
+      "evidence": "review/QA-R2-inspect.json"
+    },
+    {
+      "step": "raw scan sample27",
+      "wrapper_job": "pwsh-0018223559c14b69",
+      "exit_code": 0,
+      "elapsed_s": 41.049,
+      "evidence": "review/QA-R2-scan-sample27.json"
+    },
+    {
+      "step": "raw scan1–90",
+      "wrapper_job": "pwsh-1d5e5822d2fe4d88",
+      "exit_code": 0,
+      "elapsed_s": 142.344,
+      "evidence": "review/QA-R2-scan-001-090.json"
+    },
+    {
+      "step": "raw scan91–180 first attempt",
+      "exit_code": 7,
+      "evidence": null,
+      "note": "Verifier import mistake NameError; own script fixed; not candidate failure."
+    },
+    {
+      "step": "raw scan91–180",
+      "wrapper_job": "pwsh-055a37417ea74856",
+      "exit_code": 0,
+      "elapsed_s": 149.26,
+      "evidence": "review/QA-R2-scan-091-180.json"
+    },
+    {
+      "step": "single-ray depth/hand screen",
+      "wrapper_job": "pwsh-a83e3cc3f8f54ca5",
+      "exit_code": 0,
+      "elapsed_s": 23.049,
+      "evidence": "review/QA-R2-detail-key01.json",
+      "note": "Keep as executed screening history only; high single-ray numbers withdrawn."
+    },
+    {
+      "step": "twelve-ray confirmation first attempts",
+      "exit_code": 1,
+      "evidence": null,
+      "note": "Verifier launch cwd wrong then unsupported -B passed as Blender file; no candidate geometry/writes. Corrected PYTHONDONTWRITEBYTECODE guard, removed unsupported flag."
+    },
+    {
+      "step": "twelve-ray confirmation",
+      "wrapper_job": "pwsh-09ab7597e1d94405",
+      "exit_code": 0,
+      "elapsed_s": 9.083,
+      "evidence": "review/QA-R2-confirm.json"
+    }
+  ],
+  "artifacts": {
+    "review/QA-R2-inspect.json": {
+      "bytes": 67865,
+      "sha256": "7f640bc2e01fc0c67537224b9889704e8cb11787fca4354192507e1ff89dabff"
+    },
+    "review/QA-R2-scan-sample27.json": {
+      "bytes": 336449,
+      "sha256": "7d77d985eb444c1b8c5ef08d8c036427988125b227e3d3b114b338308f7db35c"
+    },
+    "review/QA-R2-scan-001-090.json": {
+      "bytes": 1109846,
+      "sha256": "680ba03c5d485822df6e4f18bc98de06552032c1469dfa1e1ff4823b5eb7f8bc"
+    },
+    "review/QA-R2-scan-091-180.json": {
+      "bytes": 1122422,
+      "sha256": "beb68fb1effe956842ed172d74eb9ce40af0b3d6f34f9512b683ec2e3097c813"
+    },
+    "review/QA-R2-detail-key01.json": {
+      "bytes": 169866,
+      "sha256": "471b0141e09f27a009590251338c0cdaf0e5c83baf2c9010be8966e12c471636"
+    },
+    "review/QA-R2-confirm.json": {
+      "bytes": 90312,
+      "sha256": "a542e3e4ff0558e362ef744ab3af0690cd24b65f80c62d9b41e67d1c919adf87"
+    },
+    "review/QA-R2-confirm.py": {
+      "sha256": "196e79673c25974620e3b14aa1576a74f5f974f9433f3f74d8704a3c57edcba1"
+    },
+    "review/QA-R2-detail.py": {
+      "sha256": "ad95f913a76f867a4f5c1c9139491d66eb9cb6e97da1eed845a855f4763ae3ea"
+    },
+    "review/QA-R2-probe.py": {
+      "sha256": "9867bfaa09c97a86f3be7a4fed0e60c761aa9c1f518c64708e238ca3d548e873"
+    },
+    "review/QA-R2-scan.py": {
+      "sha256": "33ac7c033cd1c9ca444fff8c8c071eba2681d4bddded794b54dd62f5b2e95d42"
+    }
+  },
+  "boundaries": "Verifier wrote only review/QA-R2-* own reports/read-only probe outputs. No deliverable/source/render/art edit, no formal preview rerender, no final render, no dist, no submission, no token, no subagents, no intake. All Blender runs used verifier-owned read-only scripts through shared wrapper, one at a time as known; candidate hash identical before/after evidenced runs. Rights/contract OPEN is not clearance and not passed.",
+  "evidence_identity_checked_utc": "2026-12-17T12:17:00.273Z"
+}

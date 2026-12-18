@@ -1,0 +1,36 @@
+# QA-R3 EARLY STATUS — independent read-only precheck stopped (WIP, NOT PASS)
+
+Closed UTC 2026-12-18T02:45:17.469Z. This is an early-evidence record only, not a final R3 certification. Earlier formal baseline remains R2 FAIL (review/QA-R2.md, 14,096 bytes, SHA-256 4e587d1283880e5d3b776b3568353ddd3eab01932ee9bc81fba46062367e9ec2). Art, rights/contracts and customer acceptance are outside QA.
+
+## Binding and execution
+
+- At 01:33 UTC disk inspect the transitional deliverable rooftop_relay_r3.blend was 41,124,507 bytes, SHA-256 4556d94b797eeec1a419d6f3291b80038ca1ecacaf0a3bb239d005ccee159761. That snapshot was only hashed. Both final evidence JSONs bind separately hashed actual opened bytes: SHA-256 435a471836f3cc38f6908daee5f92d3896fa5f5f6e0178c8541cc3fef39ab9d6, 41,124,507 bytes. This 435a WIP is not a frozen final candidate. Earlier artifacts/r3/archive/r3_art1_a8e8.blend (40,578,449 bytes, SHA-256 a8e8f87d74a1bf1e84e462c8bfc175e61e0e73a9d7380fe6c6e5560df64e7c5f) was hashed but not evaluated in this run.
+- Verifier-owned read-only tools review/QA-R3-scan.py and review/QA-R3-confirm.py ran only through the shared Blender wrapper, one own job at a time, bytecode enabled? no: bytecode writes disabled. Raw job pwsh-09762b1340e145a0: wrapper/Python exit 0, elapsed 35.453 s, hash unchanged. Strict job pwsh-925d820c93ad491c: wrapper/Python exit 0, elapsed 42.326 s, SHA-256 before/mid/after 435a. No production, preview, render or old evidence was edited; only review/QA-R3-* written.
+- Raw JSON: review/QA-R3-wip435a-scan-key18.json, 217,715 bytes, SHA-256 e49c88a28a361c02ef010879c31affb179257b4f74a8af3ed2403fcd883fc190. Strict JSON: review/QA-R3-confirm-priority.json, 618,456 bytes, SHA-256 b14227f9524269385622c845474158bdea108d9764b744acb067dc54c7630fc8. The raw file was renamed from stale 4556 suffix only after checking actual meta hashes; actual binding is 435a.
+
+## Method and limits
+
+- Actual depsgraph-evaluated world-space mesh polygons are converted each frame; BVH operations use real evaluated vertices/polygons. No AABB/OBB, wrist-centre or rest mesh is used as collision evidence. Raw counts are intersecting polygon pairs, not penetration depth.
+- Raw coverage: 18 selected frames f1, f99, f100, f216, f220, f223, f224, f235, f236, f301, f305, f306, f311, f316, f360, f422, f486, f608. Every raw hit is retained; no adjacency/clothing pair was removed from inventory.
+- Strict parity coverage: only f220, f223, f224, f235, f316. Each reported robust inside point had odd parity in all 12 non-axis ray directions, no original-direction hit-cap truncation, and zero target edges not incident to exactly two polygons on the relevant targets. Unsigned nearest actual polygon distance is a constructive local penetration lower bound, not continuous maximum depth. Raw zero or robust zero does not prove <=1 mm at every surface point, and grants no whitelist/exemption.
+- In strict JSON rec.raw_positive_pair_count equals len(pairs), so it counts all forced hard-regression probes too: strict_probe_pairs 54,54,52,52,54, not raw positives.
+
+## Independent findings on WIP 435a
+
+1. **Cross-character arm/hand** — f220 actual raw CH_A_HandR | CH_B_ForearmL = 246 pairs. A.HandR -> B.ForearmL: 82 robust interior vertices, max local lower bound >=28.8565 mm. Reverse B.ForearmL -> A.HandR: 19 robust vertices, >=6.5631 mm. This is not a wrist-centre estimate.
+2. **B forearm inside baton** — f220 actual raw CH_B_ForearmL | BATON_next_leg = 232 pairs. ForearmL -> baton: 24 robust vertices, >=13.1207 mm. Baton -> ForearmL: 113 robust vertices, >=22.6492 mm. Forearm is outside the authorised gripping-hand region.
+3. **B gripping hand inside baton** — f223 actual raw CH_B_HandL | BATON_next_leg = 176 pairs. HandL -> baton: 60 robust vertices, >=13.1667 mm. Baton -> HandL: 14 robust vertices, >=7.0142 mm. f223 also precedes the v0.2 planned first touch f224. Even authorised grip permits at most 1 mm deliberate hard-surface penetration.
+4. **Two hands overlap** — f223 actual raw CH_A_HandR | CH_B_HandL = 40 pairs. A.HandR -> B.HandL: 2 robust vertices, >=3.1626 mm. B.HandL -> A.HandR: 6 robust vertices, >=5.5821 mm. Both directions exceed 1 mm; shared-grip label does not erase overlap or independent whitelist requirement.
+5. **B shoe/trousers at f316** — actual raw CH_B_FootL | CH_B_Trousers = 36 pairs. FootL -> Trousers: 12 robust vertices, >=8.9663 mm. Trousers -> FootL: no robust interior vertex. Both targets have zero non-two-polygon edges. This is a real robust interior lower bound, not merely a raw seam; clothing-layer intent needs adjudication, not waived here. CH_B_Torso | CH_B_Trousers raw = 6 pairs, but zero robust vertices both directions: inconclusive for >1 mm, neither convicted nor exempted.
+6. **A wheels/roof at f224,f235** — each frame raw = 4 for EACH of BOARD_A_Wheel_0..3 | ENV_Rooftop_Deck; both directions robust interior count zero. Source-vertex-to-target-surface sampled nearest (mm) for A.Wheel_0..3: f224 0.00054,0.00006,0.00018,0.00113; f235 0.00202,0.00202,0.00042,0.00006. Consistent with grazing/sub-mm rolling contact; vertex sampling cannot bound all triangle interiors, so no exemption or >1 mm finding. B wheels raw zero on these frames.
+7. **FX dust/cloth** — f608 CH_A_Trousers | ENV_DustMotes raw = 12 polygon pairs. This particle mesh was inventoried rather than dropped and is not treated as hard-surface penetration. Apart from wheels/roof and dust, no raw positive in character_env or prop_env occurs in those 18 raw frames.
+8. **Other same-body raw** — many persistent within-character raw pairs exist even f1 (Face/Head, Forearm/Hand, Forearm/UpperArm, Head/Torso, Head/Mouth, Torso/UpperArm, B.Drawcords/Torso etc). Exact per-frame counts are in raw JSON. Not all were depth-adjudicated: raw alone is neither blanket seam waiver nor proof of >1 mm. The targeted f316 shoe/trousers pair does have robust LB above; Torso/Trousers has no robust vertex.
+
+## Old R2 hard-failure regression in sampled frames
+
+- R2 findings were not reused as R3 findings. On actual 435a at strict frames f220,f223,f224,f235,f316, forced two-direction checks give raw=0 and robust interior count=0 for each of four character feet against both board Decks, and for actual props (Decks,wheels,baton) against ENV_Rooftop_Deck, ENV_Duct_D1, ENV_Duct_D2, ENV_Rooftop_Utilities. Character-vs-hard-environment raw is absent in these and other raw samples; no old R2 Deck->roof/D1 raw pattern occurred in the 18 samples. This is limited negative evidence at sampled frames, not <=1 mm continuous proof or clearance over all 720 frames.
+- Positive outer swing-foot gaps f306/f311 and pending S03 scope were not independently adjudicated; raw zero is not a stance-contact PASS. No motion/grip support count/slip/IK reach/camera framing or wall crossing/preview codec fps manifest/Art/rights conclusion is issued.
+
+## Outcome and shutdown
+
+- **R3 WIP 435a has multiple independent robust penetration lower bounds far above 1 mm in sampled frames. No R3 PASS.** Own jobs listed above both completed; no own background jobs or terminals remained at closure. This record supersedes pending state in review/QA-R3-STATUS.md. Any new candidate hash requires separate review.
